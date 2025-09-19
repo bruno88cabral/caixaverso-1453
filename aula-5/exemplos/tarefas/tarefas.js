@@ -1,21 +1,23 @@
 const input = document.getElementById("tarefaInput");
 const botao = document.getElementById("adicionarBtn");
-const lista = document.getElementById("listaTarefas");
+const botaoRemover = document.getElementById("removerBtn");
+const inputRemover = document.getElementById("removerTarefaInput");
+const ul = document.getElementById("listaTarefas");
 
 let tarefas = [];
 
 function renderizarTarefas() {
-  lista.innerHTML = "";
+  ul.innerHTML = "";
 
-  for (let i = 0; i < tarefas.length; i++) {
+  tarefas.forEach((item) => {
     const li = document.createElement("li");
-    li.textContent = tarefas[i];
-    lista.appendChild(li);
-  }
+    li.textContent = item;
+    ul.appendChild(li);
+  });
 }
 
 botao.addEventListener("click", function () {
-  const descricao = input.value.trim();
+  const descricao = input.value;
 
   if (descricao !== "") {
     tarefas.push(descricao);
@@ -25,4 +27,13 @@ botao.addEventListener("click", function () {
     input.value = "";
     input.focus();
   }
+});
+
+botaoRemover.addEventListener("click", () => {
+  const remover = inputRemover.value;
+
+  const listaFiltrada = tarefas.filter((item) => item !== remover);
+  tarefas = listaFiltrada;
+
+  renderizarTarefas();
 });
